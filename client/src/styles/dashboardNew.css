@@ -1,160 +1,375 @@
 /* ==========================================================
-   NITC Lab Inventory - Modern Dashboard (Admin / Lab / User)
+   Modern Dashboard - NITC Inventory Management
    ========================================================== */
 
 .dashboard-page {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 28px;
+  padding: 30px;
+  background: linear-gradient(135deg,#eef4ff,#f8fbff);
+  min-height: 100vh;
 }
 
-.header h1 {
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-.header p {
-  color: #64748b;
-  font-size: 0.95rem;
+/* ================= Header ================= */
+
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-/* --- Stats Grid --- */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 1rem;
+.header h1{
+    font-size:2rem;
+    font-weight:800;
+    color:#172554;
+    margin-bottom:5px;
 }
 
-.card {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.2rem 1rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-  border: 1px solid #e2e8f0;
-}
-.card h3 {
-  color: #475569;
-  font-size: 0.9rem;
-}
-.card .value {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #0f172a;
-  margin: 0.2rem 0;
-}
-.card .change {
-  font-size: 0.8rem;
-}
-.change.up {
-  color: #10b981;
-}
-.change.down {
-  color: #ef4444;
+.header p{
+    color:#64748b;
+    font-size:15px;
 }
 
-/* --- Main Grid --- */
-.main-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 1.5rem;
+/* ================= Statistics Cards ================= */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:22px;
 }
+
+.card{
+    position:relative;
+    overflow:hidden;
+
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(18px);
+
+    border-radius:22px;
+    padding:28px;
+
+    border:1px solid rgba(255,255,255,.3);
+
+    box-shadow:
+        0 12px 35px rgba(15,23,42,.08),
+        inset 0 1px rgba(255,255,255,.7);
+
+    transition:.35s;
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:
+        0 20px 45px rgba(37,99,235,.15);
+}
+
+.card::before{
+
+    content:"";
+
+    position:absolute;
+
+    right:-50px;
+    top:-50px;
+
+    width:130px;
+    height:130px;
+
+    border-radius:50%;
+
+    background:rgba(99,102,241,.08);
+
+}
+
+/* Card Titles */
+
+.card h3{
+
+    color:#64748b;
+
+    font-size:.9rem;
+
+    margin-bottom:8px;
+
+    font-weight:600;
+}
+
+.card .value{
+
+    font-size:2.4rem;
+
+    font-weight:800;
+
+    color:#0f172a;
+}
+
+.card .change{
+
+    margin-top:8px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.change.up{
+    color:#10b981;
+}
+
+.change.down{
+    color:#ef4444;
+}
+
+/* ================= Main Grid ================= */
+
+.main-grid{
+
+    display:grid;
+
+    grid-template-columns:2fr 1fr;
+
+    gap:25px;
+}
+
+/* ================= Panels ================= */
 
 .recent-activity,
-.quick-actions {
-  background: #fff;
-  border-radius: 12px;
-  padding: 1.2rem;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+.quick-actions{
+
+    background:white;
+
+    border-radius:24px;
+
+    padding:28px;
+
+    box-shadow:
+
+    0 15px 40px rgba(15,23,42,.08);
+
+    border:1px solid #edf2f7;
+
 }
+
 .recent-activity h2,
-.quick-actions h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  color: #0f172a;
+.quick-actions h2{
+
+    font-size:1.3rem;
+
+    margin-bottom:22px;
+
+    color:#1e293b;
+
+    font-weight:700;
 }
 
-/* --- Activity List --- */
-.activity-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
+/* ================= Activity ================= */
+
+.activity-list{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
 }
 
-.activity-card {
-  background: #f0f9ff;
-  border-radius: 8px;
-  padding: 0.8rem 1rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-.activity-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: #0f172a;
-}
-.status {
-  font-size: 0.75rem;
-  padding: 0.15rem 0.5rem;
-  border-radius: 10px;
-  font-weight: 600;
-  text-transform: capitalize;
-}
-.status.pending {
-  background: #fef3c7;
-  color: #b45309;
-}
-.status.resolved {
-  background: #d1fae5;
-  color: #065f46;
-}
-.status.approved {
-  background: #dbeafe;
-  color: #1e3a8a;
-}
-.status.warning {
-  background: #fecaca;
-  color: #b91c1c;
+.activity-card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:8px;
+
+    padding:18px;
+
+    border-radius:18px;
+
+    background:linear-gradient(to right,#f8fbff,#eef5ff);
+
+    transition:.3s;
+
+    border-left:5px solid #6366f1;
 }
 
-.desc {
-  font-size: 0.9rem;
-  color: #1e293b;
-}
-.meta {
-  font-size: 0.75rem;
-  color: #64748b;
+.activity-card:hover{
+
+    transform:translateX(6px);
+
+    box-shadow:0 10px 25px rgba(99,102,241,.12);
 }
 
-/* --- Quick Actions --- */
-.quick-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.quick-btn {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 8px;
-  padding: 0.8rem;
-  text-align: left;
-  font-weight: 500;
-  color: #0f172a;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-.quick-btn:hover {
-  background: #e0f2fe;
-  border-color: #38bdf8;
+.activity-header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    font-weight:700;
+
+    color:#1e293b;
 }
 
-/* --- Responsive --- */
-@media (max-width: 900px) {
-  .main-grid {
-    grid-template-columns: 1fr;
-  }
+/* ================= Status ================= */
+
+.status{
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    text-transform:uppercase;
+
+    letter-spacing:.5px;
+}
+
+.status.pending{
+
+    background:#fff7d6;
+
+    color:#d97706;
+}
+
+.status.approved{
+
+    background:#dbeafe;
+
+    color:#2563eb;
+}
+
+.status.resolved{
+
+    background:#dcfce7;
+
+    color:#16a34a;
+}
+
+.status.warning{
+
+    background:#fee2e2;
+
+    color:#dc2626;
+}
+
+.desc{
+
+    color:#334155;
+
+    font-size:15px;
+
+    line-height:1.5;
+}
+
+.meta{
+
+    font-size:13px;
+
+    color:#64748b;
+}
+
+/* ================= Quick Actions ================= */
+
+.quick-actions{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+.quick-btn{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    background:white;
+
+    padding:18px;
+
+    border-radius:16px;
+
+    border:none;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    font-size:15px;
+
+    color:#1e293b;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+
+    transition:.35s;
+}
+
+.quick-btn:hover{
+
+    transform:translateY(-5px);
+
+    background:linear-gradient(135deg,#4f46e5,#2563eb);
+
+    color:white;
+
+    box-shadow:0 15px 30px rgba(37,99,235,.25);
+}
+
+/* ================= Scrollbar ================= */
+
+::-webkit-scrollbar{
+
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#c7d2fe;
+
+    border-radius:20px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#6366f1;
+}
+
+/* ================= Responsive ================= */
+
+@media(max-width:950px){
+
+.main-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.stats-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.header{
+
+flex-direction:column;
+
+align-items:flex-start;
+
+gap:12px;
+
+}
+
 }
