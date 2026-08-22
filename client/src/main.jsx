@@ -22,6 +22,7 @@ createRoot(document.getElementById("root")).render(
       <Routes>
         <Route path="/" element={<App />}>
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="profile" element={<Profile />} />
           <Route path="approvals" element={<AdminApprovals />} />
           <Route path="/add" element={<AddEquipment />} />
           <Route path="equipment" element={<EquipmentList />} />
