@@ -129,11 +129,11 @@ export default function AddEquipment() {
                 onChange={(e) => setForm({ ...form, lab: e.target.value })}
                 className="w-full p-4 rounded-xl bg-white/50 border border-gray-300 text-gray-900 focus:ring-2 focus:ring-blue-400 outline-none"
               >
-                <option value="">Select Lab</option>
-                <option value="SSL">SSL</option>
-                <option value="NSL">NSL</option>
-                <option value="ML">ML</option>
-                <option value="Image Processing">Image Processing</option>
+                <option value="Lab 1">ML </option>
+                <option value="Lab 2">Image Processing</option>
+                <option value="Lab 3">Software System Lab</option>
+                <option value="Lab 4">Network Security</option>
+                <option value="Lab 5">Big Data</option>
               </select>
             </div>
 

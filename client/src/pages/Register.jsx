@@ -81,14 +81,21 @@ export default function Register() {
             className="w-full p-3 rounded-xl bg-white/60 text-gray-900 border border-white/40 focus:ring-2 focus:ring-blue-400 outline-none placeholder-gray-500"
           /> */}
 
-          <input
-            type="text"
-            placeholder="Lab"
+          <select
             value={form.lab}
             onChange={(e) => setForm({ ...form, lab: e.target.value })}
             required
-            className="w-full p-3 rounded-xl bg-white/60 text-gray-900 border border-white/40 focus:ring-2 focus:ring-blue-400 outline-none placeholder-gray-500"
-          />
+            className="w-full p-3 rounded-xl bg-white/60 text-gray-900 border border-white/40 focus:ring-2 focus:ring-blue-400 outline-none"
+          >
+            <option value="" disabled>
+              Select Lab
+            </option>
+            <option value="Lab 1">ML </option>
+            <option value="Lab 2">Image Processing</option>
+            <option value="Lab 3">Software System Lab</option>
+            <option value="Lab 4">Network Security</option>
+            <option value="Lab 5">Big Data</option>
+          </select>
 
           {/* Role (optional dropdown for future admin) */}
           {/* <select
