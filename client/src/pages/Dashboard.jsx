@@ -46,9 +46,9 @@ export default function ViewReports() {
 
   return (
     <Layout>
-      <div className="p-6">
+      <div className="report">
         <h1 className="text-3xl font-semibold text-gray-900 mb-8">
-          📊 Equipment Report Dashboard
+          Equipment overview
         </h1>
 
         {/* Glass Stats Cards */}

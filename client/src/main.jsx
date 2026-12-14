@@ -4,14 +4,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 // import './styles/index.css'
 import "./styles/main.css";
 import App from "./App";
-import Login from "./pages/Login";
+import Auth from "./pages/Auth";
 import Dashboard from "./pages/Dashboard";
 import AdminApprovals from "./pages/AdminApprovals";
 import AddEquipment from "./pages/AddEquipment";
 import EquipmentList from "./pages/EquipmentList";
 import EquipmentDetail from "./pages/EquipmentDetail";
 import Complaints from "./pages/Complaints";
-import Register from "./pages/Register";
+import "./styles/portal.css";
 import ReviewApprovals from "./pages/ReviewApprovals";
 import Users from "./pages/Users";
 import Profile from "./pages/Profile";
@@ -29,12 +29,12 @@ createRoot(document.getElementById("root")).render(
           <Route path="equipment/:id" element={<EquipmentDetail />} />
           <Route path="complaints" element={<Complaints />} />
           <Route path="users" element={<Users />} />
-          <Route path="/register" element={<Register />} />
+          <Route path="/register" element={<Auth key="register" register />} />
           <Route path="/approvals" element={<ReviewApprovals />} />
           <Route path="/equipment" element={<EquipmentList />} />
-          <Route path="/login" element={<Login />} />
+          <Route path="/login" element={<Auth />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/" element={<Login />} />
+          <Route index element={<Auth />} />
         </Route>
       </Routes>
     </BrowserRouter>

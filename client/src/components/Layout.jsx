@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Wrench,
@@ -15,7 +15,7 @@ import {
 export default function Layout({ children }) {
   const navigate = useNavigate();
   const user = JSON.parse(localStorage.getItem("user") || "null");
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() => window.innerWidth > 760);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -32,10 +32,10 @@ export default function Layout({ children }) {
     : "U";
 
   const NavItem = ({ to, icon: Icon, label }) => (
-    <Link to={to} className="nav-item">
+    <NavLink to={to} className="nav-item" aria-label={label} title={label}>
       <Icon size={20} />
       {sidebarOpen && <span className="font-medium">{label}</span>}
-    </Link>
+    </NavLink>
   );
 
   return (
@@ -48,9 +48,9 @@ export default function Layout({ children }) {
           <h1
             className={`logo ${sidebarOpen ? "opacity-100" : "opacity-0 w-0"}`}
           >
-            NITC
+            NITC Inventory
           </h1>
-          <button onClick={() => setSidebarOpen(!sidebarOpen)}>
+          <button aria-label="Toggle navigation" aria-expanded={sidebarOpen} onClick={() => setSidebarOpen(!sidebarOpen)}>
             <Menu size={22} />
           </button>
         </div>
