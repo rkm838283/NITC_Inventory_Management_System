@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import cors from "cors";
 import path from "path";
 import { fileURLToPath } from "url";
-import connectDB from "./src/config/db.js";
+import connectDB, { isDatabaseReady } from "./src/config/db.js";
 
 // ✅ Resolve __dirname (since ES modules don’t support it natively)
 const __filename = fileURLToPath(import.meta.url);
@@ -15,9 +15,6 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 
 // ✅ Initialize Express app
 const app = express();
-
-// ✅ Connect MongoDB
-await connectDB();
 
 // ✅ Middleware
 app.use(cors({ origin: process.env.FRONTEND_URL || "*" }));
@@ -33,6 +30,16 @@ import activityRoutes from "./src/routes/activityRoutes.js";
 import dashboardRoutes from "./src/routes/dashboardRoutes.js";
 
 // ✅ Use routes
+app.get("/health", (req, res) => {
+  const ready = isDatabaseReady();
+  res.status(ready ? 200 : 503).json({ database: ready ? "connected" : "unavailable" });
+});
+
+app.use("/api", (req, res, next) => {
+  if (isDatabaseReady()) return next();
+  res.status(503).json({ message: "Database temporarily unavailable" });
+});
+
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/equipment", equipmentRoutes);
@@ -53,4 +60,7 @@ app.use((err, req, res, next) => {
 
 // ✅ Start the server
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+app.listen(PORT, "0.0.0.0", () => {
+  console.log(`Server listening on port ${PORT}`);
+  connectDB();
+});
